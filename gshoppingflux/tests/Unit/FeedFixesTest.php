@@ -339,6 +339,15 @@ class FeedFixesTest extends ModuleTestCase
         $this->assertSame('', $this->callPrivate($module, 'buildAdditionalAttributesXml', [$product, new Currency(), 1, 1, false, []]));
     }
 
+    public function testReturnPolicyLabelFromProductSourceIsCappedAt50()
+    {
+        $product = ['id_product' => 7, 'name' => 'Magazine', 'category_default' => 3, 'id_manufacturer' => 0, 'id_supplier' => 0, 'reference' => str_repeat('R', 80), 'size' => ''];
+        $module = $this->makeFeedModule($this->moduleConf(['return_policy_label' => 'reference', 'shipping_label' => 'reference']), ['categories_values' => [3 => ['gcat_return_policy_label' => '']]]);
+        $xml = $this->callPrivate($module, 'buildAdditionalAttributesXml', [$product, new Currency(), 1, 1, false, []]);
+        $this->assertStringContainsString('<g:return_policy_label><![CDATA[' . str_repeat('R', 50) . ']]></g:return_policy_label>', $xml);
+        $this->assertStringContainsString('<g:shipping_label><![CDATA[' . str_repeat('R', 80) . ']]></g:shipping_label>', $xml);
+    }
+
     public function testSanitizeReturnPolicyLabel()
     {
         $module = $this->makeModule();

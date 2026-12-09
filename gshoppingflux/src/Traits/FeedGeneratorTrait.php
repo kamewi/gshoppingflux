@@ -2077,7 +2077,8 @@ trait FeedGeneratorTrait
             if ($label_data === null) {
                 $label_data = $this->getLabelData($product, $id_lang, $features_by_id);
             }
-            $value = $this->resolveLabelValue($source, $label_data);
+            // Google caps return_policy_label at 50 characters, the other labels at 100.
+            $value = $this->resolveLabelValue($source, $label_data, $tag === 'return_policy_label' ? 50 : 100);
             if ($value !== '') {
                 $xml .= '<g:' . $tag . '><![CDATA[' . $this->cdataSafe($value) . ']]></g:' . $tag . '>' . "\n";
             }
