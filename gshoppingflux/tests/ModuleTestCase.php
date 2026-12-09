@@ -19,12 +19,14 @@ abstract class ModuleTestCase extends TestCase
     protected function setUp(): void
     {
         Configuration::$values = [];
+        Configuration::$shopValues = [];
         $_POST = [];
     }
 
     protected function tearDown(): void
     {
         Configuration::$values = [];
+        Configuration::$shopValues = [];
         $_POST = [];
     }
 

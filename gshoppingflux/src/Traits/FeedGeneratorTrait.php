@@ -2031,16 +2031,20 @@ trait FeedGeneratorTrait
         if (isset($conf['max_handling_time']) && $conf['max_handling_time'] !== '') {
             $xml .= '<g:max_handling_time>' . (int) $conf['max_handling_time'] . '</g:max_handling_time>' . "\n";
         }
-        if (!empty($conf['free_shipping_threshold']) && !empty($conf['shipping_country']) && (float) $this->free_shipping['PS_SHIPPING_FREE_PRICE'] > 0) {
+        // Read from the exported shop, not from the shop the request started in.
+        $id_shop_group = (int) Shop::getGroupFromShop($id_shop);
+        $free_price = Configuration::get('PS_SHIPPING_FREE_PRICE', null, $id_shop_group, $id_shop);
+        $minimum_order = Configuration::get('PS_PURCHASE_MINIMUM', null, $id_shop_group, $id_shop);
+        if (!empty($conf['free_shipping_threshold']) && !empty($conf['shipping_country']) && (float) $free_price > 0) {
             $xml .= '<g:free_shipping_threshold>' . "\n";
             $xml .= "\t" . '<g:country><![CDATA[' . $this->cdataSafe($conf['shipping_country']) . ']]></g:country>' . "\n";
-            $xml .= "\t" . '<g:price_threshold>' . $this->formatShopAmount($this->free_shipping['PS_SHIPPING_FREE_PRICE'], $currency) . '</g:price_threshold>' . "\n";
+            $xml .= "\t" . '<g:price_threshold>' . $this->formatShopAmount($free_price, $currency) . '</g:price_threshold>' . "\n";
             $xml .= '</g:free_shipping_threshold>' . "\n";
         }
-        if (!empty($conf['minimum_order_value']) && !empty($conf['shipping_country']) && (float) Configuration::get('PS_PURCHASE_MINIMUM') > 0) {
+        if (!empty($conf['minimum_order_value']) && !empty($conf['shipping_country']) && (float) $minimum_order > 0) {
             $xml .= '<g:minimum_order_value>' . "\n";
             $xml .= "\t" . '<g:country><![CDATA[' . $this->cdataSafe($conf['shipping_country']) . ']]></g:country>' . "\n";
-            $xml .= "\t" . '<g:price>' . $this->formatShopAmount(Configuration::get('PS_PURCHASE_MINIMUM'), $currency) . '</g:price>' . "\n";
+            $xml .= "\t" . '<g:price>' . $this->formatShopAmount($minimum_order, $currency) . '</g:price>' . "\n";
             $xml .= '</g:minimum_order_value>' . "\n";
         }
 

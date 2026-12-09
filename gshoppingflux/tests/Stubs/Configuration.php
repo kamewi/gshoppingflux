@@ -10,9 +10,15 @@ class Configuration
     /** @var array<string, mixed> */
     public static $values = [];
 
+    /** @var array<int, array<string, mixed>> per-shop overrides, read when get() gets that id_shop */
+    public static $shopValues = [];
+
     /** A NULL value reads as missing, like the real one (isset() based cache) */
     public static function get($key, $id_lang = null, $id_shop_group = null, $id_shop = null, $default = false)
     {
+        if ($id_shop !== null && isset(self::$shopValues[(int) $id_shop][$key])) {
+            return self::$shopValues[(int) $id_shop][$key];
+        }
         $value = isset(self::$values[$key]) ? self::$values[$key] : $default;
 
         return is_array($value) ? (isset($value[$id_lang]) ? $value[$id_lang] : $default) : $value;

@@ -186,11 +186,27 @@ class AdditionalAttributesTest extends ModuleTestCase
         $this->assertStringContainsString('<g:availability_date>' . $google_date . '</g:availability_date>', $xml);
     }
 
+    // ---- per-shop thresholds -------------------------------------------
+
+    public function testThresholdsComeFromTheExportedShop()
+    {
+        Configuration::$values = ['PS_SHIPPING_FREE_PRICE' => '50', 'PS_PURCHASE_MINIMUM' => '20'];
+        Configuration::$shopValues = [2 => ['PS_SHIPPING_FREE_PRICE' => '70', 'PS_PURCHASE_MINIMUM' => '30']];
+        $module = $this->makeFeedModule($this->moduleConf(['free_shipping_threshold' => 1, 'minimum_order_value' => 1, 'shipping_country' => 'DE']), ['categoryNamesCache' => []]);
+
+        $xml = $this->callPrivate($module, 'buildAdditionalAttributesXml', [$this->product(), new Currency(null, 'EUR', 2), 1, 2, false, []]);
+
+        // The Currency stub converts at rate 2: shop 2's 70 / 30, not the global 50 / 20.
+
+        $this->assertStringContainsString('<g:price_threshold>140.00 EUR</g:price_threshold>', $xml);
+        $this->assertStringContainsString('<g:price>60.00 EUR</g:price>', $xml);
+    }
+
     // ---- full attribute block -----------------------------------------
 
     public function testEnabledAttributesAreExported()
     {
-        Configuration::$values = ['PS_DIMENSION_UNIT' => 'cm', 'PS_WEIGHT_UNIT' => 'kg', 'PS_PURCHASE_MINIMUM' => '20'];
+        Configuration::$values = ['PS_DIMENSION_UNIT' => 'cm', 'PS_WEIGHT_UNIT' => 'kg', 'PS_PURCHASE_MINIMUM' => '20', 'PS_SHIPPING_FREE_PRICE' => '50'];
         Category::$fixtures = [3 => ['id_parent' => 2, 'active' => 1, 'name' => 'T-shirts']];
         $conf = $this->moduleConf([
             'item_group_title' => 1,
@@ -220,7 +236,6 @@ class AdditionalAttributesTest extends ModuleTestCase
             'return_policy_label' => 'condition',
         ]);
         $module = $this->makeFeedModule($conf, [
-            'free_shipping' => ['PS_SHIPPING_FREE_PRICE' => '50', 'PS_SHIPPING_FREE_WEIGHT' => '0'],
             'categoryNamesCache' => [],
         ]);
         $features = [
