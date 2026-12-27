@@ -2097,17 +2097,22 @@ trait FeedGeneratorTrait
 
     /**
      * Delivery time text of a product: the shop's default label, or the
-     * product's own text for its stock (PrestaShop 1.7.3+).
+     * product's own text for its stock (PrestaShop 1.7.3+). The default label
+     * doesn't cover the extra work of a required customization.
      *
      * @param array $product Product data, with its exported quantity
      * @param int $id_lang
      * @param int $id_shop
-     * @return string '' when the product shows no delivery time
+     * @return string '' when no text applies to the product
      */
     private function getDeliveryTimeText(array $product, $id_lang, $id_shop)
     {
         $type = isset($product['additional_delivery_times']) ? (int) $product['additional_delivery_times'] : 0;
         if ($type === 1) {
+            if (isset($product['customizable']) && (int) $product['customizable'] === 2) {
+                return '';
+            }
+
             return (string) Configuration::get('PS_LABEL_DELIVERY_TIME_AVAILABLE', (int) $id_lang, (int) Shop::getGroupFromShop($id_shop), (int) $id_shop);
         }
         if ($type === 2) {

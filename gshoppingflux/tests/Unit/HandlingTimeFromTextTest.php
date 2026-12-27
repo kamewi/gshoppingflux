@@ -80,6 +80,20 @@ class HandlingTimeFromTextTest extends ModuleTestCase
         $this->assertSame($this->expectedXml(6, 7), $this->handlingXml(['quantity' => 0] + $product));
     }
 
+    public function testShopDefaultTextIgnoresTheProductTexts()
+    {
+        $this->assertSame($this->expectedXml(0, 0), $this->handlingXml(['additional_delivery_times' => '1', 'delivery_out_stock' => 'geliefert in 7-10 Werktagen']));
+    }
+
+    public function testShopDefaultTextIsNotUsedForRequiredCustomization()
+    {
+        $product = ['customizable' => '2', 'delivery_out_stock' => 'geliefert in 7-10 Werktagen'];
+
+        $this->assertSame($this->expectedXml(2, 3), $this->handlingXml(['additional_delivery_times' => '1'] + $product));
+        $this->assertSame($this->expectedXml(6, 7), $this->handlingXml(['additional_delivery_times' => '2'] + $product));
+        $this->assertSame($this->expectedXml(0, 0), $this->handlingXml(['additional_delivery_times' => '1', 'customizable' => '1']), 'optional customization');
+    }
+
     public function testFallsBackToTheGlobalTimes()
     {
         $unreadable = ['additional_delivery_times' => '2', 'delivery_out_stock' => 'auf Anfrage'];
