@@ -601,7 +601,7 @@ trait FeedGeneratorTrait
         // Shop specific product values (product_shop) override the product
         // table ones. The "tax included" flag is the one of the language/
         // currency pair being generated for this shop ($lang).
-        $sql = 'SELECT DISTINCT p.*, ps.`available_for_order`, ps.`available_date`, ps.`on_sale`, ps.`condition`, ps.`wholesale_price`, '
+        $sql = 'SELECT DISTINCT p.*, ps.`available_for_order`, ps.`available_date`, ps.`on_sale`, ps.`condition`, ps.`wholesale_price`, ps.`customizable`, '
             . 'pl.*, ps.id_category_default as category_default, gc.export, gl.* '
             . 'FROM ' . _DB_PREFIX_ . 'product p '
             . 'INNER JOIN ' . _DB_PREFIX_ . 'product_lang pl ON pl.id_product = p.id_product '

@@ -188,7 +188,7 @@ $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_d659802988a4a25e85732e1862242
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_aa3c0cbe9b336e0b01f03dd68a7a9e1a'] = 'Als <g:max_energy_efficiency_class> exportiert.';
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_b7223b2db2f3b4e4756fc325a8865964'] = 'Als <g:max_handling_time> exportiert. Leer lassen, um es nicht zu verwenden.';
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_147bbafcac75064981c5da37413839df'] = 'Bearbeitungszeit aus dem Lieferzeit-Text';
-$_MODULE['<{gshoppingflux}prestashop>gshoppingflux_5ebba47263c721e3cef326c2bafec1a8'] = 'Liest den deutschen Lieferzeit-Text jedes Produkts ("5-7 Werktage", "1 Woche"), zieht 1 bis 3 Tage Versandweg ab und exportiert den Rest als Bearbeitungszeit. Produkte ohne lesbaren Text nutzen die Bearbeitungszeiten oben.';
+$_MODULE['<{gshoppingflux}prestashop>gshoppingflux_82f1ba72769565fbfcfc4edb1b3d0527'] = 'Liest den deutschen Lieferzeit-Text jedes Produkts ("5-7 Werktage", "1 Woche"), zieht 1 bis 3 Tage Versandweg ab und exportiert den Rest als Bearbeitungszeit. Nur für deutschsprachige Feeds. Produkte ohne lesbaren Text nutzen die Bearbeitungszeiten oben.';
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_27e1ecabab7cc3f887133b3298e7756c'] = 'Als <g:min_energy_efficiency_class> exportiert.';
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_6d17254651c181166e86cb2575559d0a'] = 'Als <g:return_policy_label> exportiert, passend zu den Rückgabebedingungen Ihres Merchant Center-Kontos.';
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_f42eedb57fd86f23da5e06ef920ec780'] = 'Als <g:shipping_label> exportiert, passend zu den Versandeinstellungen Ihres Merchant Center-Kontos.';

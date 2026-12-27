@@ -1308,7 +1308,7 @@ trait AdminOptionsTrait
             $this->boolSwitchField(
                 'handling_time_from_text',
                 $this->l('Handling time from the delivery time text'),
-                $this->l('Reads the German delivery time text of each product ("5-7 Werktage", "1 Woche"), subtracts 1 to 3 days of transit and exports the rest as handling time. Products with no readable text use the handling times above.')
+                $this->l('Reads the German delivery time text of each product ("5-7 Werktage", "1 Woche"), subtracts 1 to 3 days of transit and exports the rest as handling time. Only for feeds in German. Products with no readable text use the handling times above.')
             ),
             $this->boolSwitchField(
                 'free_shipping_threshold',
