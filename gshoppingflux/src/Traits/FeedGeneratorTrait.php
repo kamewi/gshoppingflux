@@ -2096,9 +2096,9 @@ trait FeedGeneratorTrait
     }
 
     /**
-     * Delivery time text of a product: the shop's default label, or the
-     * product's own text for its stock (PrestaShop 1.7.3+). The default label
-     * doesn't cover the extra work of a required customization.
+     * Delivery time text of a product: the shop's default label or the
+     * product's own text, each for its stock (PrestaShop 1.7.3+). The default
+     * label doesn't cover the extra work of a required customization.
      *
      * @param array $product Product data, with its exported quantity
      * @param int $id_lang
@@ -2113,7 +2113,9 @@ trait FeedGeneratorTrait
                 return '';
             }
 
-            return (string) Configuration::get('PS_LABEL_DELIVERY_TIME_AVAILABLE', (int) $id_lang, (int) Shop::getGroupFromShop($id_shop), (int) $id_shop);
+            $label = $product['quantity'] > 0 ? 'PS_LABEL_DELIVERY_TIME_AVAILABLE' : 'PS_LABEL_DELIVERY_TIME_OOSBOA';
+
+            return (string) Configuration::get($label, (int) $id_lang, (int) Shop::getGroupFromShop($id_shop), (int) $id_shop);
         }
         if ($type === 2) {
             return (string) ($product['quantity'] > 0 ? $product['delivery_in_stock'] : $product['delivery_out_stock']);
@@ -2132,14 +2134,13 @@ trait FeedGeneratorTrait
      */
     private function parseHandlingTimes($text)
     {
-        preg_match_all('/(?:(\d+)\s*[-–]\s*)?(\d+)\s*Werktag|(\d+)\s*Woche/ui', (string) $text, $matches, PREG_SET_ORDER);
+        preg_match_all('/(?:(\d+)\s*(?:[-–]|bis)\s*)?(\d+)\s*(Werktag|Woche)/ui', (string) $text, $matches, PREG_SET_ORDER);
 
         $longest = null;
         foreach ($matches as $match) {
-            if (isset($match[3])) {
-                $time = [5 * (int) $match[3], 7 * (int) $match[3]];
-            } else {
-                $time = [(int) ($match[1] !== '' ? $match[1] : $match[2]), (int) $match[2]];
+            $time = [(int) ($match[1] !== '' ? $match[1] : $match[2]), (int) $match[2]];
+            if (strtolower($match[3]) === 'woche') {
+                $time = [5 * $time[0], 7 * $time[1]];
             }
             if ($longest === null || $time[1] > $longest[1]) {
                 $longest = $time;
