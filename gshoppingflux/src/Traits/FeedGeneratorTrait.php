@@ -2127,7 +2127,7 @@ trait FeedGeneratorTrait
      */
     private function parseHandlingTimes($text)
     {
-        preg_match_all('/(?:(\d+)\s*-\s*)?(\d+)\s*Werktag|(\d+)\s*Woche/u', (string) $text, $matches, PREG_SET_ORDER);
+        preg_match_all('/(?:(\d+)\s*[-–]\s*)?(\d+)\s*Werktag|(\d+)\s*Woche/ui', (string) $text, $matches, PREG_SET_ORDER);
 
         $longest = null;
         foreach ($matches as $match) {

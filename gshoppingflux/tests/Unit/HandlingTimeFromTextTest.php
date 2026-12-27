@@ -35,6 +35,8 @@ class HandlingTimeFromTextTest extends ModuleTestCase
             'one day' => ['Lieferzeit 1 Werktag', [0, 0]],
             'weeks' => ['Lieferzeit 2 Wochen', [9, 11]],
             'spaces around the dash' => ['geliefert in  7 - 10 Werktagen', [6, 7]],
+            'en dash' => ['Lieferzeit 7–10 Werktage', [6, 7]],
+            'lower case' => ['lieferzeit 5-7 werktage', [4, 4]],
             'calendar days' => ['geliefert in 10 bis 14 Tagen', null],
             'no number' => ['Lieferzeit auf Anfrage', null],
             'empty' => ['', null],
