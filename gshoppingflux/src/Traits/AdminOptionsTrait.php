@@ -240,6 +240,7 @@ trait AdminOptionsTrait
             'GS_SHIPS_FROM_COUNTRY' => $this->sanitizeCountryCode(Tools::getValue('ships_from_country')),
             'GS_MIN_HANDLING_TIME' => $min_handling_time,
             'GS_MAX_HANDLING_TIME' => $max_handling_time,
+            'GS_HANDLING_TIME_FROM_TEXT' => (int) (bool) Tools::getValue('handling_time_from_text'),
             'GS_FREE_SHIPPING_THRESHOLD' => (int) (bool) Tools::getValue('free_shipping_threshold'),
             'GS_MINIMUM_ORDER_VALUE' => (int) (bool) Tools::getValue('minimum_order_value'),
             'GS_EXCLUDED_DESTINATIONS' => ArrayHelper::safeImplode(array_values($excluded_destinations)),
@@ -1305,6 +1306,11 @@ trait AdminOptionsTrait
                 'desc' => $this->l('Exported as <g:max_handling_time>. Leave empty for no use.'),
             ],
             $this->boolSwitchField(
+                'handling_time_from_text',
+                $this->l('Handling time from the delivery time text'),
+                $this->l('Reads the German delivery time text of each product ("5-7 Werktage", "1 Woche"), subtracts 1 to 3 days of transit and exports the rest as handling time. Products with no readable text use the handling times above.')
+            ),
+            $this->boolSwitchField(
                 'free_shipping_threshold',
                 $this->l('Export free shipping threshold'),
                 $this->l('Exports the "Free shipping starts at" amount of the shipping preferences as <g:free_shipping_threshold>, for the shipping country above.')
@@ -1537,7 +1543,7 @@ trait AdminOptionsTrait
         // Additional Google attributes: read through getConfigOrDefault(),
         // since a shop upgraded from an older version has none of these keys.
         $additional = [];
-        foreach (['gtin_isbn', 'availability_date', 'sale_price_dates', 'cost_of_goods', 'unit_pricing_measure', 'is_bundle', 'item_group_title', 'variant_option', 'product_detail', 'product_dimensions', 'document_link', 'adult', 'free_shipping_threshold', 'minimum_order_value'] as $field) {
+        foreach (['gtin_isbn', 'availability_date', 'sale_price_dates', 'cost_of_goods', 'unit_pricing_measure', 'is_bundle', 'item_group_title', 'variant_option', 'product_detail', 'product_dimensions', 'document_link', 'adult', 'handling_time_from_text', 'free_shipping_threshold', 'minimum_order_value'] as $field) {
             $additional[$field] = (int) (bool) $this->getConfigOrDefault('GS_' . Tools::strtoupper($field), $shop_group_id, $shop_id);
         }
         foreach (['oos_availability', 'energy_class', 'min_energy_class', 'max_energy_class', 'eprel_code', 'size_system', 'size_type', 'ships_from_country', 'min_handling_time', 'max_handling_time', 'shipping_label', 'return_policy_label'] as $field) {

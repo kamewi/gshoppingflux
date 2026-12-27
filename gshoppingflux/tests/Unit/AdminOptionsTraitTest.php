@@ -99,7 +99,7 @@ class AdminOptionsTraitTest extends ModuleTestCase
     public function testDisabledSwitchesAreStoredAsZero()
     {
         $module = $this->makeModule();
-        $switches = ['gtin_isbn', 'availability_date', 'sale_price_dates', 'cost_of_goods', 'unit_pricing_measure', 'is_bundle', 'item_group_title', 'variant_option', 'product_detail', 'product_dimensions', 'document_link', 'adult', 'free_shipping_threshold', 'minimum_order_value'];
+        $switches = ['gtin_isbn', 'availability_date', 'sale_price_dates', 'cost_of_goods', 'unit_pricing_measure', 'is_bundle', 'item_group_title', 'variant_option', 'product_detail', 'product_dimensions', 'document_link', 'adult', 'handling_time_from_text', 'free_shipping_threshold', 'minimum_order_value'];
         $_POST = array_fill_keys($switches, '0');
 
         $this->callPrivate($module, 'saveAdditionalAttributesOptions', [1, 1]);
