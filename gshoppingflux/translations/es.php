@@ -187,6 +187,8 @@ $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_e997cf34c94279db8690464843de0
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_d659802988a4a25e85732e18622426cc'] = 'Exportado como <g:excluded_destination> para todos los productos. Mantenga pulsada la tecla [Ctrl] para seleccionar varios destinos.';
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_aa3c0cbe9b336e0b01f03dd68a7a9e1a'] = 'Exportada como <g:max_energy_efficiency_class>.';
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_b7223b2db2f3b4e4756fc325a8865964'] = 'Exportado como <g:max_handling_time>. Déjelo vacío para no usarlo.';
+$_MODULE['<{gshoppingflux}prestashop>gshoppingflux_147bbafcac75064981c5da37413839df'] = 'Tiempo de preparación según el texto de entrega';
+$_MODULE['<{gshoppingflux}prestashop>gshoppingflux_82f1ba72769565fbfcfc4edb1b3d0527'] = 'Lee el texto alemán de plazo de entrega de cada producto ("5-7 Werktage", "1 Woche"), resta de 1 a 3 días de transporte y exporta el resto como tiempo de preparación. Solo para feeds en alemán. Los productos sin texto legible usan los tiempos de arriba.';
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_27e1ecabab7cc3f887133b3298e7756c'] = 'Exportada como <g:min_energy_efficiency_class>.';
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_6d17254651c181166e86cb2575559d0a'] = 'Exportado como <g:return_policy_label>, para que coincida con las políticas de devolución de su cuenta de Merchant Center.';
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_f42eedb57fd86f23da5e06ef920ec780'] = 'Exportado como <g:shipping_label>, para que coincida con la configuración de envío de su cuenta de Merchant Center.';

@@ -148,6 +148,7 @@ class GShoppingFlux extends Module
         'GS_SHIPS_FROM_COUNTRY' => '',
         'GS_MIN_HANDLING_TIME' => '',
         'GS_MAX_HANDLING_TIME' => '',
+        'GS_HANDLING_TIME_FROM_TEXT' => '0',
         'GS_FREE_SHIPPING_THRESHOLD' => '0',
         'GS_MINIMUM_ORDER_VALUE' => '0',
         'GS_EXCLUDED_DESTINATIONS' => '',

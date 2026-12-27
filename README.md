@@ -53,7 +53,7 @@ Depending on your store and what you want to send to google, you would need to c
 - ✅ Customizable category mapping
 - ✅ Shipping cost calculation
 - ✅ PrestaShop 9 compatible
-- ✅ Additional Google attributes (all optional, disabled by default): ISBN as GTIN, native MPN field, backorder, availability date, sale price effective dates, cost of goods sold, bundles, item group title, variant options, product details, product dimensions/weight, PDF documents, adult, energy classes and EPREL certification, size system/type, shipping/handling attributes, excluded destinations, custom labels, shipping and return policy labels
+- ✅ Additional Google attributes (all optional, disabled by default): ISBN as GTIN, native MPN field, backorder, availability date, sale price effective dates, cost of goods sold, bundles, item group title, variant options, product details, product dimensions/weight, PDF documents, adult, energy classes and EPREL certification, size system/type, shipping/handling attributes, handling time from the product's German delivery time text, excluded destinations, custom labels, shipping and return policy labels
 
 ## Changelog
 

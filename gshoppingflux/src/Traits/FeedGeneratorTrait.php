@@ -601,7 +601,7 @@ trait FeedGeneratorTrait
         // Shop specific product values (product_shop) override the product
         // table ones. The "tax included" flag is the one of the language/
         // currency pair being generated for this shop ($lang).
-        $sql = 'SELECT DISTINCT p.*, ps.`available_for_order`, ps.`available_date`, ps.`on_sale`, ps.`condition`, ps.`wholesale_price`, '
+        $sql = 'SELECT DISTINCT p.*, ps.`available_for_order`, ps.`available_date`, ps.`on_sale`, ps.`condition`, ps.`wholesale_price`, ps.`customizable`, '
             . 'pl.*, ps.id_category_default as category_default, gc.export, gl.* '
             . 'FROM ' . _DB_PREFIX_ . 'product p '
             . 'INNER JOIN ' . _DB_PREFIX_ . 'product_lang pl ON pl.id_product = p.id_product '
@@ -2025,6 +2025,10 @@ trait FeedGeneratorTrait
         if (!empty($conf['ships_from_country'])) {
             $xml .= '<g:ships_from_country>' . $conf['ships_from_country'] . '</g:ships_from_country>' . "\n";
         }
+        $handling_times = empty($conf['handling_time_from_text']) ? null : $this->parseHandlingTimes($this->getDeliveryTimeText($product, $id_lang, $id_shop));
+        if ($handling_times !== null) {
+            list($conf['min_handling_time'], $conf['max_handling_time']) = $handling_times;
+        }
         if (isset($conf['min_handling_time']) && $conf['min_handling_time'] !== '') {
             $xml .= '<g:min_handling_time>' . (int) $conf['min_handling_time'] . '</g:min_handling_time>' . "\n";
         }
@@ -2089,6 +2093,65 @@ trait FeedGeneratorTrait
         }
 
         return $xml;
+    }
+
+    /**
+     * Delivery time text of a product: the shop's default label or the
+     * product's own text, each for its stock (PrestaShop 1.7.3+). The default
+     * label doesn't cover the extra work of a required customization.
+     *
+     * @param array $product Product data, with its exported quantity
+     * @param int $id_lang
+     * @param int $id_shop
+     * @return string '' when no text applies to the product
+     */
+    private function getDeliveryTimeText(array $product, $id_lang, $id_shop)
+    {
+        $type = isset($product['additional_delivery_times']) ? (int) $product['additional_delivery_times'] : 0;
+        if ($type === 1) {
+            if (isset($product['customizable']) && (int) $product['customizable'] === 2) {
+                return '';
+            }
+
+            $label = $product['quantity'] > 0 ? 'PS_LABEL_DELIVERY_TIME_AVAILABLE' : 'PS_LABEL_DELIVERY_TIME_OOSBOA';
+
+            return (string) Configuration::get($label, (int) $id_lang, (int) Shop::getGroupFromShop($id_shop), (int) $id_shop);
+        }
+        if ($type === 2) {
+            return (string) ($product['quantity'] > 0 ? $product['delivery_in_stock'] : $product['delivery_out_stock']);
+        }
+
+        return '';
+    }
+
+    /**
+     * Handling times (business days) from a German delivery time text, which
+     * counts until arrival: 1 to 3 days of transit are subtracted. With
+     * several times in the text, the longest one counts.
+     *
+     * @param string $text e.g. "Lieferzeit 5-7 Werktage" or "ca. 1 Woche"
+     * @return array|null [min, max], null when no time can be read
+     */
+    private function parseHandlingTimes($text)
+    {
+        preg_match_all('/(?:(\d+)\s*(?:[-–]|bis)\s*)?(\d+)\s*(Werktag|Woche)/ui', (string) $text, $matches, PREG_SET_ORDER);
+
+        $longest = null;
+        foreach ($matches as $match) {
+            $time = [(int) ($match[1] !== '' ? $match[1] : $match[2]), (int) $match[2]];
+            if (strtolower($match[3]) === 'woche') {
+                $time = [5 * $time[0], 7 * $time[1]];
+            }
+            if ($longest === null || $time[1] > $longest[1]) {
+                $longest = $time;
+            }
+        }
+        if ($longest === null) {
+            return null;
+        }
+        $max = max(0, $longest[1] - 3);
+
+        return [min(max(0, $longest[0] - 1), $max), $max];
     }
 
     /**
