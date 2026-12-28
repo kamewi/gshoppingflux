@@ -2070,13 +2070,18 @@ trait FeedGeneratorTrait
         $labels['return_policy_label'] = isset($conf['return_policy_label']) ? $conf['return_policy_label'] : '';
         // A return policy label set on the product's category (or inherited
         // from a parent category) takes precedence over the global source.
-        $category_return_label = isset($product['category_default'], $this->categories_values[$product['category_default']]['gcat_return_policy_label'])
+        $fixed_return_label = isset($product['category_default'], $this->categories_values[$product['category_default']]['gcat_return_policy_label'])
             ? (string) $this->categories_values[$product['category_default']]['gcat_return_policy_label']
             : '';
+        // A product that can't be bought without a customization (2) is made
+        // to order. With an optional one (1) it is sold plain as well.
+        if (isset($conf['customized_return_label'], $product['customizable']) && $conf['customized_return_label'] !== '' && (int) $product['customizable'] === 2) {
+            $fixed_return_label = (string) $conf['customized_return_label'];
+        }
         $label_data = null;
         foreach ($labels as $tag => $source) {
-            if ($tag === 'return_policy_label' && $category_return_label !== '') {
-                $xml .= '<g:return_policy_label><![CDATA[' . $this->cdataSafe($category_return_label) . ']]></g:return_policy_label>' . "\n";
+            if ($tag === 'return_policy_label' && $fixed_return_label !== '') {
+                $xml .= '<g:return_policy_label><![CDATA[' . $this->cdataSafe($fixed_return_label) . ']]></g:return_policy_label>' . "\n";
                 continue;
             }
             if ($source === '') {

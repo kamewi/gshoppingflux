@@ -159,6 +159,7 @@ class GShoppingFlux extends Module
         'GS_CUSTOM_LABEL_4' => '',
         'GS_SHIPPING_LABEL' => '',
         'GS_RETURN_POLICY_LABEL' => '',
+        'GS_CUSTOMIZED_RETURN_LABEL' => '',
         // 1.10.0. GS_EXPORT_NOT_ORDERABLE is only seeded on install: a shop
         // upgraded without it keeps following GS_EXPORT_NAP, see
         // getConfigFieldsValues().

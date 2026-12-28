@@ -339,6 +339,25 @@ class FeedFixesTest extends ModuleTestCase
         $this->assertSame('', $this->callPrivate($module, 'buildAdditionalAttributesXml', [$product, new Currency(), 1, 1, false, []]));
     }
 
+    public function testRequiredCustomizationReturnLabelTakesPrecedence()
+    {
+        $label = '<g:return_policy_label><![CDATA[%s]]></g:return_policy_label>' . "\n";
+        $export = function ($customizable, $option, $category_label) {
+            $product = ['id_product' => 7, 'name' => 'Mug', 'category_default' => 3, 'id_manufacturer' => 0, 'id_supplier' => 0, 'reference' => '', 'size' => '', 'customizable' => $customizable];
+            $module = $this->makeFeedModule($this->moduleConf(['customized_return_label' => $option]), ['categories_values' => [3 => ['gcat_return_policy_label' => $category_label]]]);
+
+            return $this->callPrivate($module, 'buildAdditionalAttributesXml', [$product, new Currency(), 1, 1, false, []]);
+        };
+
+        $this->assertSame(sprintf($label, 'personalised'), $export('2', 'personalised', ''));
+        $this->assertSame(sprintf($label, 'personalised'), $export('2', 'personalised', 'mugs'));
+        $this->assertSame('', $export('1', 'personalised', ''), 'optional customization');
+        $this->assertSame('', $export('0', 'personalised', ''), 'no customization');
+        $this->assertSame(sprintf($label, 'mugs'), $export('1', 'personalised', 'mugs'));
+        $this->assertSame('', $export('2', '', ''), 'option off');
+        $this->assertSame('', $this->moduleConf()['customized_return_label'], 'off by default');
+    }
+
     public function testReturnPolicyLabelFromProductSourceIsCappedAt50()
     {
         $product = ['id_product' => 7, 'name' => 'Magazine', 'category_default' => 3, 'id_manufacturer' => 0, 'id_supplier' => 0, 'reference' => str_repeat('R', 80), 'size' => ''];

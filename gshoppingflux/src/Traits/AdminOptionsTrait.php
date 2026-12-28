@@ -246,6 +246,7 @@ trait AdminOptionsTrait
             'GS_EXCLUDED_DESTINATIONS' => ArrayHelper::safeImplode(array_values($excluded_destinations)),
             'GS_SHIPPING_LABEL' => $this->sanitizeLabelSource(Tools::getValue('shipping_label'), self::VALID_LABEL_SOURCES),
             'GS_RETURN_POLICY_LABEL' => $this->sanitizeLabelSource(Tools::getValue('return_policy_label'), self::VALID_LABEL_SOURCES),
+            'GS_CUSTOMIZED_RETURN_LABEL' => $this->sanitizeReturnPolicyLabel(Tools::getValue('customized_return_label')),
         ];
         for ($i = 0; $i < self::CUSTOM_LABELS_COUNT; ++$i) {
             $values['GS_CUSTOM_LABEL_' . $i] = $this->sanitizeLabelSource(Tools::getValue('custom_label_' . $i), self::VALID_LABEL_SOURCES);
@@ -327,8 +328,9 @@ trait AdminOptionsTrait
     }
 
     /**
-     * Normalize a category return policy label: plain text, at most 50
-     * characters (Google's limit for <g:return_policy_label>), '' to inherit.
+     * Normalize a typed return policy label (of a category or of the products
+     * with a required customization): plain text, at most 50 characters
+     * (Google's limit for <g:return_policy_label>), '' for none.
      *
      * @param mixed $label Submitted value
      * @return string
@@ -1343,6 +1345,13 @@ trait AdminOptionsTrait
         }
         $inputs[] = $label_select('shipping_label', $this->l('Shipping label'), $this->l('Exported as <g:shipping_label>, to match the shipping settings of your Merchant Center account.'));
         $inputs[] = $label_select('return_policy_label', $this->l('Return policy label'), $this->l('Exported as <g:return_policy_label>, to match the return policies of your Merchant Center account.'));
+        $inputs[] = [
+            'type' => 'text',
+            'label' => $this->l('Return policy label for made-to-order products'),
+            'name' => 'customized_return_label',
+            'maxlength' => 50,
+            'desc' => $this->l('Exported as <g:return_policy_label> for the products with a required customization field, to match a "no returns" policy of your Merchant Center account. Takes precedence over the label of the category and over the source above. Leave empty for no use.'),
+        ];
 
         return [
             'form' => [
@@ -1546,7 +1555,7 @@ trait AdminOptionsTrait
         foreach (['gtin_isbn', 'availability_date', 'sale_price_dates', 'cost_of_goods', 'unit_pricing_measure', 'is_bundle', 'item_group_title', 'variant_option', 'product_detail', 'product_dimensions', 'document_link', 'adult', 'handling_time_from_text', 'free_shipping_threshold', 'minimum_order_value'] as $field) {
             $additional[$field] = (int) (bool) $this->getConfigOrDefault('GS_' . Tools::strtoupper($field), $shop_group_id, $shop_id);
         }
-        foreach (['oos_availability', 'energy_class', 'min_energy_class', 'max_energy_class', 'eprel_code', 'size_system', 'size_type', 'ships_from_country', 'min_handling_time', 'max_handling_time', 'shipping_label', 'return_policy_label'] as $field) {
+        foreach (['oos_availability', 'energy_class', 'min_energy_class', 'max_energy_class', 'eprel_code', 'size_system', 'size_type', 'ships_from_country', 'min_handling_time', 'max_handling_time', 'shipping_label', 'return_policy_label', 'customized_return_label'] as $field) {
             $additional[$field] = (string) $this->getConfigOrDefault('GS_' . Tools::strtoupper($field), $shop_group_id, $shop_id);
         }
         for ($i = 0; $i < self::CUSTOM_LABELS_COUNT; ++$i) {
