@@ -191,6 +191,8 @@ $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_147bbafcac75064981c5da3741383
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_82f1ba72769565fbfcfc4edb1b3d0527'] = 'Liest den deutschen Lieferzeit-Text jedes Produkts ("5-7 Werktage", "1 Woche"), zieht 1 bis 3 Tage Versandweg ab und exportiert den Rest als Bearbeitungszeit. Nur für deutschsprachige Feeds. Produkte ohne lesbaren Text nutzen die Bearbeitungszeiten oben.';
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_27e1ecabab7cc3f887133b3298e7756c'] = 'Als <g:min_energy_efficiency_class> exportiert.';
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_6d17254651c181166e86cb2575559d0a'] = 'Als <g:return_policy_label> exportiert, passend zu den Rückgabebedingungen Ihres Merchant Center-Kontos.';
+$_MODULE['<{gshoppingflux}prestashop>gshoppingflux_2e806583956adca0ef1fa03d344a2d5f'] = 'Rückgabe-Label für personalisierte Produkte';
+$_MODULE['<{gshoppingflux}prestashop>gshoppingflux_57fc78c4a9ffc41de5f87ef2916b6567'] = 'Als <g:return_policy_label> für Produkte mit einem Pflichtfeld zur Personalisierung exportiert, passend zu einer Richtlinie "keine Rückgabe" Ihres Merchant Center-Kontos. Hat Vorrang vor dem Label der Kategorie und der Quelle oben. Leer lassen, um es nicht zu verwenden.';
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_f42eedb57fd86f23da5e06ef920ec780'] = 'Als <g:shipping_label> exportiert, passend zu den Versandeinstellungen Ihres Merchant Center-Kontos.';
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_0cb5b83c6f36148028dba645016ffdc5'] = 'Für Produkte mit einer Größe als <g:size_system> exportiert.';
 $_MODULE['<{gshoppingflux}prestashop>gshoppingflux_d167b9d964ac336a8b96e6fb1622ca9f'] = 'Für Produkte mit einer Größe als <g:size_type> exportiert.';
